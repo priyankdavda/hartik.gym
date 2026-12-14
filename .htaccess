@@ -1,0 +1,10 @@
+# The website folder must be "public". If this whole folder is uploaded by mistake, send visitors into public
+# and keep the settings, database files and tools unreadable.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(app|database|tools)(/|$) - [F]
+  RewriteRule (^|/)\.(?!well-known) - [F]
+  RewriteRule \.(zip|sql|bat|md)$ - [F,NC]
+  RewriteRule !^public/ public%{REQUEST_URI} [L]
+</IfModule>
